@@ -307,8 +307,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     /* ==========================================================================
-       7. Music Player (UI Toggle)
+       7. Music Player
        ========================================================================== */
+    const bgMusic = document.getElementById('bg-music');
     let isPlaying = false;
     
     const updateMusicUI = () => {
@@ -317,9 +318,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (isPlaying) {
             musicToggle.classList.add('playing');
             musicToggle.innerHTML = '<i class="fas fa-compact-disc"></i>';
+            if (bgMusic) bgMusic.play().catch(e => console.log("Autoplay prevented:", e));
         } else {
             musicToggle.classList.remove('playing');
             musicToggle.innerHTML = '<i class="fas fa-pause"></i>';
+            if (bgMusic) bgMusic.pause();
         }
     };
 
@@ -327,8 +330,6 @@ document.addEventListener('DOMContentLoaded', () => {
         musicToggle.addEventListener('click', () => {
             isPlaying = !isPlaying;
             updateMusicUI();
-            
-            // Note: Since there is no actual audio file, we only toggle the UI icon/animation
         });
     }
 
