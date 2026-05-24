@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The Wedding of Mala & Danar</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="stop-scrolling">
+
+    <!-- Desktop Left Panel -->
+    <div id="desktop-left-panel">
+        <div class="desktop-left-bg"></div>
+        <div class="desktop-left-overlay"></div>
+        <div class="desktop-left-content reveal">
+            <p class="desktop-sub">THE WEDDING OF</p>
+            <h1 class="desktop-title">Mala & Danar</h1>
+            <p class="desktop-date">04 . 06 . 2026</p>
+        </div>
+    </div>
+    
+    <!-- 1. Cover Overlay -->
+    <div id="cover" class="cover-overlay">
+        <div class="cover-bg" style="background-image: url('images/DSCF2908.JPG.jpeg');"></div>
+        <div class="cover-content reveal">
+            <h4 class="cover-subtitle">The Wedding of</h4>
+            <h1 class="cover-title">Mala & Danar</h1>
+            <p class="cover-date">Kamis, 4 Juni 2026</p>
+            
+            <div class="cover-guest-info decorated-card">
+                <img src="images/left-top.png" class="corner-ornament corner-tl" alt="">
+                <img src="images/right-top.png" class="corner-ornament corner-tr" alt="">
+                <img src="images/left-bottom.png" class="corner-ornament corner-bl" alt="">
+                <img src="images/right-bottom.png" class="corner-ornament corner-br" alt="">
+                <p>Kepada Yth.</p>
+                <p class="guest-name">Bapak/Ibu/Saudara/i</p>
+                <p class="apology">Tanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir di acara pernikahan kami.</p>
+            </div>
+            
+            <button id="btn-open-invitation" class="btn btn-primary">
+                <i class="fas fa-envelope-open-text"></i> Buka Undangan
+            </button>
+        </div>
+    </div>
+
+    <!-- Side Navigation (shown after invitation opens) -->
+    <nav id="side-nav" class="side-nav" style="display:none;">
+        <button class="side-nav-toggle" id="side-nav-toggle" aria-label="Toggle Navigation">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="side-nav-links">
+            <a href="#hero" class="side-nav-item" title="Beranda"><i class="fas fa-home"></i><span>Beranda</span></a>
+            <a href="#quran" class="side-nav-item" title="Quran"><i class="fas fa-book-open"></i><span>Ayat</span></a>
+            <a href="#couple" class="side-nav-item" title="Mempelai"><i class="fas fa-heart"></i><span>Mempelai</span></a>
+            <a href="#event" class="side-nav-item" title="Acara"><i class="fas fa-calendar-alt"></i><span>Acara</span></a>
+            <a href="#countdown-section" class="side-nav-item" title="Hitung Mundur"><i class="fas fa-clock"></i><span>Hitung Mundur</span></a>
+            <a href="#story" class="side-nav-item" title="Kisah Cinta"><i class="fas fa-book"></i><span>Kisah</span></a>
+            <a href="#gallery" class="side-nav-item" title="Galeri"><i class="fas fa-images"></i><span>Galeri</span></a>
+            <a href="#gift" class="side-nav-item" title="Gift"><i class="fas fa-gift"></i><span>Gift</span></a>
+            <a href="#rsvp" class="side-nav-item" title="Ucapan"><i class="fas fa-envelope"></i><span>Ucapan</span></a>
+        </div>
+    </nav>
+
+    <!-- Main Content Wrapper (Hidden initially) -->
+    <main id="main-content" style="display: none;">
+        
+        <!-- 2. Hero Section -->
+        <section id="hero" class="section-padding text-center relative">
+            <div class="hero-bg" style="background-image: url('images/BG-ART-4-Ij.webp'); background-size: cover; background-position: center;"></div>
+            <!-- Decorative Floral Ornaments -->
+            <img src="images/left-top.png" class="hero-floral hero-floral-left" alt="">
+            <img src="images/right-top.png" class="hero-floral hero-floral-right" alt="">
+            <div class="container reveal">
+                <p class="sub-heading">THE WEDDING OF</p>
+                <div class="hero-photo-area">
+                    <!-- <img src="images/left-bottom.png" class="hero-floral-photo hero-floral-photo-left" alt=""> -->
+                    <div class="hero-image-wrapper">
+                        <img src="images/DSCF2886.JPG.jpeg" alt="Mala & Danar" class="hero-img">
+                    </div>
+                    <!-- <img src="images/right-bottom.png" class="hero-floral-photo hero-floral-photo-right" alt=""> -->
+                </div>
+                <h2 class="main-heading mt-4">Mala <span class="amp">&</span> Danar</h2>
+                <p class="hero-date mt-2">04 . 06 . 2026</p>
+            </div>
+            <div class="hero-frame-bottom">
+                <img src="images/Frame-bottom-Bugis-B-1024x149.jpg" alt="Frame Bottom">
+            </div>
+        </section>
+
+        <!-- 3. Ayat Quran -->
+        <section id="quran" class="section-padding text-center relative">
+            <div class="art-bg" style="background-image: url('images/BG-ART-5.png');"></div>
+            <div class="container reveal-zoom relative z-10">
+                <i class="fas fa-quote-right quote-icon"></i>
+                <p class="quran-text">"Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya diantaramu rasa kasih dan sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berfikir."</p>
+                <p class="quran-surah mt-3">(QS. Ar-Rum: 21)</p>
+            </div>
+            <div class="hero-frame-bottom">
+                <img src="images/Frame-bottom-Bugis-B-1024x149.jpg" alt="Frame Bottom">
+            </div>
+        </section>
+
+        <!-- 4. Bride & Groom -->
+        <section id="couple" class="section-padding text-center relative">
+            <div class="art-bg" style="background-image: url('images/BG-ART-6.jpg');"></div>
+            <div class="container relative z-10">
+                <div class="section-title reveal">
+                    <h2>Mempelai</h2>
+                    <p>Maha Suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan.</p>
+                </div>
+
+                <div class="couple-wrapper">
+                    <!-- Bride -->
+                    <div class="person-card decorated-card reveal-left">
+                        <img src="images/left-top.png" class="corner-ornament corner-tl" alt="">
+                        <img src="images/right-top.png" class="corner-ornament corner-tr" alt="">
+                        <img src="images/left-bottom.png" class="corner-ornament corner-bl" alt="">
+                        <img src="images/right-bottom.png" class="corner-ornament corner-br" alt="">
+                        <div class="person-img-wrapper">
+                            <img src="images/bride_1779382065336.jpeg" alt="Mala" class="person-img">
+                        </div>
+                        <h3 class="person-name">Nurmala, S.M</h3>
+                        <p class="person-parents">Putri pertama dari<br>Bapak Jefrianto & Ibu Rukia Musa</p>
+                        <a href="#" class="social-btn"><i class="fab fa-instagram"></i> @nurmala</a>
+                    </div>
+
+                    <h2 class="ampersand reveal-zoom">&</h2>
+
+                    <!-- Groom -->
+                    <div class="person-card decorated-card reveal-right">
+                        <img src="images/left-top.png" class="corner-ornament corner-tl" alt="">
+                        <img src="images/right-top.png" class="corner-ornament corner-tr" alt="">
+                        <img src="images/left-bottom.png" class="corner-ornament corner-bl" alt="">
+                        <img src="images/right-bottom.png" class="corner-ornament corner-br" alt="">
+                        <div class="person-img-wrapper">
+                            <img src="images/groom_1779382260768.jpeg" alt="Danar" class="person-img">
+                        </div>
+                        <h3 class="person-name">La Ode Donarli, S.Pd., Gr</h3>
+                        <p class="person-parents">Putra kelima dari<br>Bapak Alm. La Ode Amza & Ibu Wa Ode Zuhuria</p>
+                        <a href="#" class="social-btn"><i class="fab fa-instagram"></i> @laodedonarli</a>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-frame-bottom">
+                <img src="images/Frame-bottom-Bugis-B-1024x149.jpg" alt="Frame Bottom">
+            </div>
+        </section>
+
+        <!-- 5. Event Details -->
+        <section id="event" class="section-padding relative">
+            <div class="art-bg" style="background-image: url('images/BG-ART-6.jpg');"></div>
+            <div class="container relative z-10">
+                <div class="section-title text-center reveal">
+                    <h2>Acara Pernikahan</h2>
+                    <p>Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara pernikahan kami.</p>
+                </div>
+
+                <div class="event-cards">
+                    <!-- Akad -->
+                    <div class="event-card decorated-card reveal-left">
+                        <img src="images/left-top.png" class="corner-ornament corner-tl" alt="">
+                        <img src="images/right-top.png" class="corner-ornament corner-tr" alt="">
+                        <img src="images/left-bottom.png" class="corner-ornament corner-bl" alt="">
+                        <img src="images/right-bottom.png" class="corner-ornament corner-br" alt="">
+                        <div class="event-icon"><i class="fas fa-ring"></i></div>
+                        <h3>Akad Nikah</h3>
+                        <div class="event-time">
+                            <p><strong>Kamis, 4 Juni 2026</strong></p>
+                            <p>08.00 WITA - Selesai</p>
+                        </div>
+                    </div>
+
+                    <!-- Resepsi -->
+                    <div class="event-card decorated-card reveal-right mt-4">
+                        <img src="images/left-top.png" class="corner-ornament corner-tl" alt="">
+                        <img src="images/right-top.png" class="corner-ornament corner-tr" alt="">
+                        <img src="images/left-bottom.png" class="corner-ornament corner-bl" alt="">
+                        <img src="images/right-bottom.png" class="corner-ornament corner-br" alt="">
+                        <div class="event-icon"><i class="fas fa-glass-cheers"></i></div>
+                        <h3>Resepsi</h3>
+                        <div class="event-time">
+                            <p><strong>Kamis, 4 Juni 2026</strong></p>
+                            <p>19.30 WITA - Selesai</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Location Map -->
+                <div class="location-card decorated-card mt-4 reveal">
+                    <img src="images/left-top.png" class="corner-ornament corner-tl" alt="">
+                    <img src="images/right-top.png" class="corner-ornament corner-tr" alt="">
+                    <img src="images/left-bottom.png" class="corner-ornament corner-bl" alt="">
+                    <img src="images/right-bottom.png" class="corner-ornament corner-br" alt="">
+                    <h3>Lokasi Acara</h3>
+                    <p class="address">Kediaman Mempelai Wanita — Rumah Bpk. Jefrianto, Desa Lipulalongo, Kec. Labobo, Kab. Banggai Laut</p>
+                    <a href="https://maps.google.com" target="_blank" class="btn btn-primary mt-3">
+                        <i class="fas fa-map-marker-alt"></i> Buka Google Maps
+                    </a>
+                </div>
+            </div>
+            <div class="hero-frame-bottom">
+                <img src="images/Frame-bottom-Bugis-B-1024x149.jpg" alt="Frame Bottom">
+            </div>
+        </section>
+
+        <!-- 6. Countdown -->
+        <section id="countdown-section" class="section-padding text-center relative">
+            <div class="art-bg" style="background-image: url('images/BG-ART-5.png');"></div>
+            <div class="container reveal relative z-10">
+                
+                <div class="countdown-header">
+                    <h2 class="countdown-title">Menuju Hari Bahagia</h2>
+                    <!-- <p class="countdown-subtitle">Kami menantikan kehadiran Anda</p> -->
+                </div>
+
+                <div class="countdown-couple-frame">
+                    <img src="images/couple_main_1779381553389.jpeg" alt="Couple" class="countdown-couple-img">
+                </div>
+
+                <div class="countdown-date-card">
+                    <div class="date-ornament-left"><i class="fas fa-leaf"></i></div>
+                    <div class="date-info">
+                        <span class="date-day">Kamis</span>
+                        <span class="date-number">04</span>
+                        <span class="date-month-year">Juni 2026</span>
+                    </div>
+                    <div class="date-ornament-right"><i class="fas fa-leaf"></i></div>
+                </div>
+
+                <div class="countdown-wrapper">
+                    <div class="countdown-item">
+                        <div class="countdown-circle">
+                            <svg class="countdown-ring" viewBox="0 0 100 100">
+                                <circle class="countdown-ring-bg" cx="50" cy="50" r="44"/>
+                                <circle class="countdown-ring-fill" cx="50" cy="50" r="44" id="ring-days"/>
+                            </svg>
+                            <div class="countdown-value">
+                                <span id="days">00</span>
+                            </div>
+                        </div>
+                        <p class="countdown-label">Hari</p>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-item">
+                        <div class="countdown-circle">
+                            <svg class="countdown-ring" viewBox="0 0 100 100">
+                                <circle class="countdown-ring-bg" cx="50" cy="50" r="44"/>
+                                <circle class="countdown-ring-fill" cx="50" cy="50" r="44" id="ring-hours"/>
+                            </svg>
+                            <div class="countdown-value">
+                                <span id="hours">00</span>
+                            </div>
+                        </div>
+                        <p class="countdown-label">Jam</p>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-item">
+                        <div class="countdown-circle">
+                            <svg class="countdown-ring" viewBox="0 0 100 100">
+                                <circle class="countdown-ring-bg" cx="50" cy="50" r="44"/>
+                                <circle class="countdown-ring-fill" cx="50" cy="50" r="44" id="ring-minutes"/>
+                            </svg>
+                            <div class="countdown-value">
+                                <span id="minutes">00</span>
+                            </div>
+                        </div>
+                        <p class="countdown-label">Menit</p>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-item">
+                        <div class="countdown-circle">
+                            <svg class="countdown-ring" viewBox="0 0 100 100">
+                                <circle class="countdown-ring-bg" cx="50" cy="50" r="44"/>
+                                <circle class="countdown-ring-fill countdown-ring-seconds" cx="50" cy="50" r="44" id="ring-seconds"/>
+                            </svg>
+                            <div class="countdown-value">
+                                <span id="seconds">00</span>
+                            </div>
+                        </div>
+                        <p class="countdown-label">Detik</p>
+                    </div>
+                </div>
+
+                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Mala+%26+Danar&dates=20260604T000000Z/20260604T120000Z&details=Acara+Pernikahan+Mala+%26+Danar&location=Desa+Lipulalongo,+Kec.+Labobo,+Kab.+Banggai+Laut" target="_blank" class="btn btn-primary mt-4 save-date-btn">
+                    <i class="far fa-calendar-plus"></i> Simpan Tanggal
+                </a>
+
+            </div>
+            <div class="hero-frame-bottom">
+                <img src="images/Frame-bottom-Bugis-B-1024x149.jpg" alt="Frame Bottom">
+            </div>
+        </section>
+
+        <!-- 7. Love Story -->
+        <section id="story" class="section-padding relative">
+            <div class="art-bg" style="background-image: url('images/BG-ART-4-Ij.webp');"></div>
+            <div class="container relative z-10">
+                <div class="section-title text-center reveal">
+                    <h2>Kisah Cinta</h2>
+                    <p>Perjalanan cinta kami hingga akhirnya memutuskan untuk bersama.</p>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-item reveal-left">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content decorated-card">
+                            <img src="images/left-top.png" class="corner-ornament corner-tl" alt="">
+                            <img src="images/right-top.png" class="corner-ornament corner-tr" alt="">
+                            <img src="images/left-bottom.png" class="corner-ornament corner-bl" alt="">
+                            <img src="images/right-bottom.png" class="corner-ornament corner-br" alt="">
+                            <h3>Awal Pertemuan</h3>
+                            <span class="timeline-date">Agustus 2025</span>
+                            <p>Pertama kali diperkenalkan oleh kerabat dekat, Om dan Tante kami yang menjembatani pertemuan pertama kami.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item reveal-right">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content decorated-card">
+                            <img src="images/left-top.png" class="corner-ornament corner-tl" alt="">
+                            <img src="images/right-top.png" class="corner-ornament corner-tr" alt="">
+                            <img src="images/left-bottom.png" class="corner-ornament corner-bl" alt="">
+                            <img src="images/right-bottom.png" class="corner-ornament corner-br" alt="">
+                            <h3>Perjalanan</h3>
+                            <span class="timeline-date">Akhir 2025</span>
+                            <p>Menjalani hubungan jarak jauh (LDR) antara Sulawesi Tenggara dan Papua Barat Daya tidaklah mudah, namun kami saling meyakinkan.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal-left">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content decorated-card">
+                            <img src="images/left-top.png" class="corner-ornament corner-tl" alt="">
+                            <img src="images/right-top.png" class="corner-ornament corner-tr" alt="">
+                            <img src="images/left-bottom.png" class="corner-ornament corner-bl" alt="">
+                            <img src="images/right-bottom.png" class="corner-ornament corner-br" alt="">
+                            <h3>Tunangan</h3>
+                            <span class="timeline-date">1 Januari 2026</span>
+                            <p>Di hari pertama tahun yang baru, kami melangsungkan pertunangan sebagai bukti keseriusan hubungan ini.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item reveal-right">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content decorated-card">
+                            <img src="images/left-top.png" class="corner-ornament corner-tl" alt="">
+                            <img src="images/right-top.png" class="corner-ornament corner-tr" alt="">
+                            <img src="images/left-bottom.png" class="corner-ornament corner-bl" alt="">
+                            <img src="images/right-bottom.png" class="corner-ornament corner-br" alt="">
+                            <h3>Pernikahan</h3>
+                            <span class="timeline-date">4 Juni 2026</span>
+                            <p>Dengan restu kedua orang tua, kami melangkah ke jenjang pernikahan untuk menyempurnakan separuh agama kami.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-frame-bottom">
+                <img src="images/Frame-bottom-Bugis-B-1024x149.jpg" alt="Frame Bottom">
+            </div>
+        </section>
+
+        <!-- 8. Gallery -->
+        <section id="gallery" class="section-padding text-center relative">
+            <div class="art-bg" style="background-image: url('images/BG-ART-6.jpg');"></div>
+            <div class="container relative z-10">
+                <div class="section-title reveal">
+                    <h2>Galeri Kami</h2>
+                    <p>Momen bahagia kami bersama</p>
+                </div>
+
+                <div class="gallery-grid">
+                    <div class="gallery-item reveal-zoom"><img src="images/DSCF2908-1.JPG.jpeg" alt="Gallery 1"></div>
+                    <div class="gallery-item reveal-zoom" style="transition-delay: 100ms;"><img src="images/DSCF2906.JPG.jpeg" alt="Gallery 2"></div>
+                    <div class="gallery-item reveal-zoom" style="transition-delay: 200ms;"><img src="images/DSCF2893.JPG.jpeg" alt="Gallery 3"></div>
+                    <div class="gallery-item reveal-zoom"><img src="images/DSCF2886.JPG.jpeg" alt="Gallery 4"></div>
+                    <div class="gallery-item reveal-zoom" style="transition-delay: 100ms;"><img src="images/DSCF2908.JPG.jpeg" alt="Gallery 5"></div>
+                    <div class="gallery-item reveal-zoom" style="transition-delay: 200ms;"><img src="images/bride_1779382065336.jpeg" alt="Gallery 6"></div>
+                    <div class="gallery-item reveal-zoom" style="transition-delay: 200ms;"><img src="images/groom_1779382260768-1.jpeg" alt="Gallery 6"></div>
+                </div>
+            </div>
+            <div class="hero-frame-bottom">
+                <img src="images/Frame-bottom-Bugis-B-1024x149.jpg" alt="Frame Bottom">
+            </div>
+        </section>
+
+        <!-- 9. Wedding Gift -->
+        <section id="gift" class="section-padding text-center relative">
+            <div class="art-bg" style="background-image: url('images/BG-ART-4-Ij.webp');"></div>
+            <div class="container relative z-10 reveal">
+                <div class="section-title">
+                    <h2>Wedding Gift</h2>
+                    <p>Bagi keluarga dan sahabat yang ingin memberikan tanda kasih, dapat mengirimkan melalui:</p>
+                </div>
+
+                <div class="gift-cards">
+                    <div class="gift-card decorated-card">
+                        <img src="images/left-top.png" class="corner-ornament corner-tl" alt="">
+                        <img src="images/right-top.png" class="corner-ornament corner-tr" alt="">
+                        <img src="images/left-bottom.png" class="corner-ornament corner-bl" alt="">
+                        <img src="images/right-bottom.png" class="corner-ornament corner-br" alt="">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/9/97/Logo_BRI.png" alt="BRI Logo" class="bank-logo bg-white">
+                        <h4 class="mt-3">Nurmala</h4>
+                        <p class="account-number" id="rek-bri">064701012722503</p>
+                        <button class="btn btn-primary btn-sm mt-2 copy-btn" data-copy="064701012722503">
+                            <i class="far fa-copy"></i> Salin Rekening
+                        </button>
+                    </div>
+
+                    <div class="gift-card decorated-card mt-4">
+                        <img src="images/left-top.png" class="corner-ornament corner-tl" alt="">
+                        <img src="images/right-top.png" class="corner-ornament corner-tr" alt="">
+                        <img src="images/left-bottom.png" class="corner-ornament corner-bl" alt="">
+                        <img src="images/right-bottom.png" class="corner-ornament corner-br" alt="">
+                        <h4 style="font-family: 'Poppins', sans-serif; font-weight: 700; color: var(--secondary-color);">Bank Papua</h4>
+                        <h4 class="mt-3">La Ode Donarli</h4>
+                        <p class="account-number" id="rek-papua">2050201030511</p>
+                        <button class="btn btn-primary btn-sm mt-2 copy-btn" data-copy="2050201030511">
+                            <i class="far fa-copy"></i> Salin Rekening
+                        </button>
+                    </div>
+
+                    <div class="gift-card decorated-card mt-4">
+                        <img src="images/left-top.png" class="corner-ornament corner-tl" alt="">
+                        <img src="images/right-top.png" class="corner-ornament corner-tr" alt="">
+                        <img src="images/left-bottom.png" class="corner-ornament corner-bl" alt="">
+                        <img src="images/right-bottom.png" class="corner-ornament corner-br" alt="">
+                        <i class="fas fa-gift gift-icon-large"></i>
+                        <h4>Kirim Kado</h4>
+                        <p class="gift-address">RT.2/RW.2, Desa Lipulalongo, Labobo, KAB. BANGGAI LAUT, SULAWESI TENGAH, ID, 94892<br>(082260403307)</p>
+                        <button class="btn btn-primary btn-sm mt-2 copy-btn" data-copy="RT.2/RW.2, Desa Lipulalongo, Labobo, KAB. BANGGAI LAUT, SULAWESI TENGAH, ID, 94892 (082260403307)">
+                            <i class="far fa-copy"></i> Salin Alamat
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-frame-bottom">
+                <img src="images/Frame-bottom-Bugis-B-1024x149.jpg" alt="Frame Bottom">
+            </div>
+        </section>
+
+        <!-- 10. RSVP -->
+        <section id="rsvp" class="section-padding relative">
+            <div class="art-bg" style="background-image: url('images/BG-ART-5.png');"></div>
+            <div class="container relative z-10">
+                <div class="section-title text-center reveal">
+                    <h2>Kirim Ucapan</h2>
+                    <p>Tinggalkan doa dan ucapan terbaik untuk kami</p>
+                </div>
+
+                <div class="rsvp-wrapper decorated-card reveal-zoom">
+                    <img src="images/left-top.png" class="corner-ornament corner-tl" alt="">
+                    <img src="images/right-top.png" class="corner-ornament corner-tr" alt="">
+                    <img src="images/left-bottom.png" class="corner-ornament corner-bl" alt="">
+                    <img src="images/right-bottom.png" class="corner-ornament corner-br" alt="">
+                    <form id="rsvp-form" class="rsvp-form">
+                        <div class="form-group">
+                            <input type="text" id="name" placeholder="Nama Anda" required class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" rows="4" placeholder="Berikan Ucapan & Doa" required class="form-control"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <select id="attendance" required class="form-control">
+                                <option value="" disabled selected>Konfirmasi Kehadiran</option>
+                                <option value="Hadir">Hadir</option>
+                                <option value="Tidak Hadir">Tidak Hadir</option>
+                                <option value="Masih Ragu">Masih Ragu</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Kirim Ucapan</button>
+                    </form>
+
+                    <div class="messages-container mt-5">
+                        <h4 class="mb-3"><span id="msg-count">0</span> Ucapan</h4>
+                        <div id="messages-list" class="messages-list">
+                            <!-- Messages will be populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. Closing -->
+        <section id="closing" class="section-padding text-center relative">
+            <div class="closing-bg" style="background-image: url('images/DSCF2908.JPG.jpeg');"></div>
+            <div class="container relative z-10 reveal">
+                <p class="text-white mb-4">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+                <h3 class="text-white" style="font-family: 'Playfair Display', serif;">Wassalamu'alaikum Warahmatullahi Wabarakatuh</h3>
+                <h2 class="main-heading text-white mt-4">Mala & Danar</h2>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer text-center">
+            <p>Created with <i class="fas fa-heart text-danger"></i> by Antigravity</p>
+        </footer>
+    </main>
+
+    <!-- Music Player Toggle UI -->
+    <button id="music-toggle" class="music-toggle playing" aria-label="Toggle Music">
+        <i class="fas fa-compact-disc"></i>
+    </button>
+
+    <!-- Lightbox Gallery Modal -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+</body>
+</html>

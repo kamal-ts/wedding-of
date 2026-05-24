@@ -1,0 +1,1548 @@
+/* ==========================================================================
+   CSS Variables & Reset
+   ========================================================================== */
+   :root {
+    --primary-color: #A67C00;      /* Elegant Gold */
+    --primary-light: #d4a017;
+    --secondary-color: #2c3e50;    /* Dark Navy/Brownish */
+    --text-color: #333333;
+    --text-light: #777777;
+    --bg-color: #ffffff;
+    --bg-alt: #fdfbf7;             /* Cream/Off-white */
+    
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+    --font-script: 'Great Vibes', cursive;
+    
+    --border-radius: 12px;
+    --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Prevent scrolling when cover is active */
+body.stop-scrolling {
+    height: 100vh;
+    overflow: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ==========================================================================
+   Typography & Utilities
+   ========================================================================== */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+.text-center { text-align: center; }
+.text-white { color: #ffffff !important; }
+.text-white-70 { color: rgba(255, 255, 255, 0.7); }
+.mt-2 { margin-top: 0.5rem; }
+.mt-3 { margin-top: 1rem; }
+.mt-4 { margin-top: 1.5rem; }
+.mt-5 { margin-top: 3rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-3 { margin-bottom: 1rem; }
+.mb-4 { margin-bottom: 1.5rem; }
+.w-100 { width: 100%; }
+.relative { position: relative; }
+.z-10 { z-index: 10; }
+
+.section-padding {
+    padding: 5rem 1.5rem;
+}
+
+.container {
+    max-width: 450px; /* Mobile first, constrained width for aesthetics */
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+@media (min-width: 768px) {
+    /* Keep mobile size logic */
+}
+
+@media (min-width: 1024px) {
+    /* Kept for section padding override */
+    .section-padding { padding: 7rem 2rem; }
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 10px 24px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    outline: none;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(166, 124, 0, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-light);
+    transform: translateY(-2px);
+}
+
+.btn-outline-white {
+    background-color: transparent;
+    color: #fff;
+    border: 1px solid #fff;
+}
+
+.btn-outline-white:hover {
+    background-color: #fff;
+    color: var(--secondary-color);
+}
+
+.btn-sm {
+    padding: 6px 16px;
+    font-size: 0.8rem;
+}
+
+/* Section Titles */
+.section-title {
+    margin-bottom: 3rem;
+}
+
+.section-title h2 {
+    font-family: var(--font-script);
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.section-title p {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.bg-pattern {
+    background-color: var(--bg-alt);
+    background-image: url('data:image/svg+xml,%3Csvg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="%23a67c00" fill-opacity="0.05" fill-rule="evenodd"%3E%3Ccircle cx="3" cy="3" r="3"/%3E%3Ccircle cx="13" cy="13" r="3"/%3E%3C/g%3E%3C/svg%3E');
+}
+
+/* ==========================================================================
+   1. Cover Overlay
+   ========================================================================== */
+.cover-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: var(--secondary-color);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1), opacity 1s ease;
+}
+
+.cover-overlay.fade-out {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.cover-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.4;
+    z-index: 1;
+}
+
+.cover-content {
+    position: relative;
+    z-index: 2;
+    color: #fff;
+    padding: 2rem;
+    width: 100%;
+    max-width: 90%;
+    margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+    .cover-content { max-width: 700px; }
+}
+
+@media (min-width: 1024px) {
+    .cover-content { max-width: 900px; }
+}
+
+.cover-subtitle {
+    font-family: var(--font-body);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    color: #fff;
+}
+
+.cover-title {
+    font-family: var(--font-script);
+    font-size: 4rem; /* Mobile */
+    color: var(--primary-light);
+    margin-bottom: 1rem;
+    line-height: 1.1;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.cover-date {
+    font-size: 1.1rem;
+    font-weight: 300;
+    margin-bottom: 3rem;
+}
+
+@media (min-width: 768px) {
+    .cover-title { font-size: 5.5rem; }
+    .cover-subtitle { font-size: 1.1rem; letter-spacing: 5px; }
+    .cover-date { font-size: 1.3rem; }
+}
+
+@media (min-width: 1024px) {
+    .cover-title { font-size: 7.5rem; }
+    .cover-subtitle { font-size: 1.3rem; letter-spacing: 7px; }
+    .cover-date { font-size: 1.6rem; }
+}
+
+.cover-guest-info {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.guest-name {
+    font-weight: 600;
+    font-size: 1.2rem;
+    margin: 0.5rem 0;
+}
+
+.apology {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+/* ==========================================================================
+   2. Hero Section
+   ========================================================================== */
+#hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Hero Floral Decorations */
+.hero-floral {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.7;
+    width: 180px;
+    height: auto;
+}
+
+.hero-floral-left {
+    top: -10px;
+    left: -20px;
+    animation: floralFloatLeft 6s ease-in-out infinite;
+    transform-origin: top left;
+}
+
+.hero-floral-right {
+    top: -10px;
+    right: -15px;
+    animation: floralFloatRight 7s ease-in-out infinite;
+    transform-origin: top right;
+}
+
+@keyframes floralFloatLeft {
+    0% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+    25% {
+        transform: translate(5px, 8px) rotate(2deg) scale(1.03);
+    }
+    50% {
+        transform: translate(2px, 12px) rotate(-1deg) scale(1.05);
+    }
+    75% {
+        transform: translate(-3px, 6px) rotate(1.5deg) scale(1.02);
+    }
+    100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+}
+
+@keyframes floralFloatRight {
+    0% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+    30% {
+        transform: translate(-6px, 10px) rotate(-2.5deg) scale(1.04);
+    }
+    60% {
+        transform: translate(-2px, 5px) rotate(1.5deg) scale(1.02);
+    }
+    100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+}
+
+/* Larger on bigger screens */
+@media (min-width: 768px) {
+    .hero-floral {
+        width: 240px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .hero-floral {
+        width: 200px;
+        opacity: 0.6;
+    }
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-alt);
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+}
+
+.hero-bg::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(255, 253, 248, 0.6);
+}
+
+.sub-heading {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 0.8rem;
+    margin-bottom: 2rem;
+    color: var(--text-light);
+}
+
+/* Hero Photo Area (wrapper for couple photo + bottom florals) */
+.hero-photo-area {
+    position: relative;
+    display: inline-block;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 150px 150px 0 0;
+    border: 8px solid #fff;
+    box-shadow: var(--box-shadow);
+    width: 280px;
+    height: 380px;
+}
+
+.hero-floral-photo {
+    position: absolute;
+    width: 140px;
+    height: auto;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0.85;
+}
+
+.hero-floral-photo-left {
+    bottom: -5px;
+    left: -30px;
+    transform-origin: bottom left;
+    animation: floralPhotoLeft 8s ease-in-out infinite;
+}
+
+.hero-floral-photo-right {
+    bottom: -20px;
+    right: -55px;
+    transform-origin: bottom right;
+    animation: floralPhotoRight 10s ease-in-out infinite;
+}
+
+@keyframes floralPhotoLeft {
+    0% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+    30% {
+        transform: translate(4px, -6px) rotate(3deg) scale(1.04);
+    }
+    60% {
+        transform: translate(-2px, -3px) rotate(-1.5deg) scale(1.02);
+    }
+    100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+}
+
+@keyframes floralPhotoRight {
+    0% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+    25% {
+        transform: translate(-5px, -4px) rotate(-2deg) scale(1.03);
+    }
+    50% {
+        transform: translate(-2px, -8px) rotate(2deg) scale(1.05);
+    }
+    75% {
+        transform: translate(3px, -3px) rotate(-1deg) scale(1.02);
+    }
+    100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+}
+
+@media (min-width: 768px) {
+    .hero-floral-photo {
+        width: 170px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .hero-floral-photo {
+        width: 150px;
+        opacity: 0.75;
+    }
+}
+
+.hero-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.main-heading {
+    font-family: var(--font-script);
+    font-size: 4rem;
+    line-height: 1;
+    margin-top: 2rem;
+    color: var(--secondary-color);
+}
+
+.amp {
+    font-family: var(--font-body);
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+.art-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+}
+
+.art-bg::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(255, 253, 248, 0.75);
+}
+
+.hero-frame-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    line-height: 0;
+    z-index: 2;
+}
+
+.hero-frame-bottom img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: fill;
+}
+
+/* Sections with frame-bottom need extra padding so content isn't covered */
+section:has(.hero-frame-bottom) {
+    padding-bottom: 7rem;
+}
+
+/* ==========================================================================
+   Side Navigation
+   ========================================================================== */
+.side-nav {
+    position: fixed;
+    right: 20px;
+    top: 20px;
+    z-index: 5000;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.side-nav-toggle {
+    width: 40px;
+    height: 40px;
+    background: var(--primary-color);
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+    transition: background 0.3s;
+    z-index: 2;
+}
+
+.side-nav-toggle:hover {
+    background: var(--primary-light);
+}
+
+.side-nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: rgba(255,255,255,0.97);
+    border-radius: 12px;
+    box-shadow: -4px 4px 20px rgba(0,0,0,0.2);
+    padding: 10px 6px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s, margin-top 0.3s;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-top: 0;
+}
+
+.side-nav.open .side-nav-links {
+    max-height: 600px;
+    padding: 10px 6px;
+    margin-top: 10px;
+}
+
+.side-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: var(--secondary-color);
+    font-size: 0.78rem;
+    font-family: var(--font-body);
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.side-nav-item:hover,
+.side-nav-item.active {
+    background: var(--primary-color);
+    color: #fff;
+}
+
+.side-nav-item i {
+    width: 16px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+
+/* ==========================================================================
+   3. Ayat Quran
+   ========================================================================== */
+#quran {
+    background-size: cover;
+    background-position: center;
+}
+
+#quran .container {
+    position: relative;
+    z-index: 2;
+}
+
+.quote-icon {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+}
+
+.quran-text {
+    font-style: italic;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-color);
+}
+
+.quran-surah {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* ==========================================================================
+   4. Bride & Groom
+   ========================================================================== */
+.couple-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    align-items: center;
+}
+
+.person-card {
+    background: #fff;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    width: 100%;
+    max-width: 350px;
+}
+
+.person-img-wrapper {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid var(--primary-light);
+}
+
+.person-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.person-name {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.person-parents {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+}
+
+.social-btn {
+    display: inline-block;
+    padding: 5px 15px;
+    background: #f0f0f0;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: var(--text-color);
+    transition: 0.3s;
+}
+
+.social-btn:hover {
+    background: var(--primary-color);
+    color: #fff;
+}
+
+.ampersand {
+    font-family: var(--font-script);
+    font-size: 4rem;
+    color: var(--primary-color);
+    line-height: 1;
+}
+
+
+
+/* ==========================================================================
+   5. Event Details
+   ========================================================================== */
+.event-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.event-card {
+    background: #fff;
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    text-align: center;
+    box-shadow: var(--box-shadow);
+    border: 1px solid rgba(166, 124, 0, 0.1);
+}
+
+.event-icon {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.event-card h3 {
+    color: var(--secondary-color);
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+.event-time p {
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+
+.location-card {
+    background: #fff;
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    text-align: center;
+    box-shadow: var(--box-shadow);
+    border: 1px solid rgba(166, 124, 0, 0.1);
+}
+
+.location-card h3 {
+    color: var(--secondary-color);
+}
+
+.address {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+/* ==========================================================================
+   6. Countdown (Creative)
+   ========================================================================== */
+.countdown-header {
+    margin-bottom: 2rem;
+}
+
+
+
+.countdown-title {
+    font-family: var(--font-script);
+    font-size: 2.8rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.countdown-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    font-style: italic;
+}
+
+/* Couple Frame */
+.countdown-couple-frame {
+    width: 120px;
+    height: 120px;
+    margin: 1.5rem auto;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid var(--primary-light);
+    box-shadow: 0 4px 20px rgba(166, 124, 0, 0.25), 0 0 0 8px rgba(166, 124, 0, 0.08);
+}
+
+.countdown-couple-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Date Card */
+.countdown-date-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding: 1rem 1.5rem;
+    background: linear-gradient(135deg, rgba(166,124,0,0.08), rgba(166,124,0,0.02));
+    border: 1px solid rgba(166, 124, 0, 0.2);
+    border-radius: 60px;
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.date-ornament-left i,
+.date-ornament-right i {
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    opacity: 0.6;
+}
+
+.date-ornament-left i { transform: scaleX(-1); }
+
+.date-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.2;
+}
+
+.date-day {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--text-light);
+}
+
+.date-number {
+    font-family: var(--font-heading);
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    line-height: 1;
+}
+
+.date-month-year {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    color: var(--secondary-color);
+    font-weight: 500;
+}
+
+/* Countdown Circles */
+.countdown-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.countdown-separator {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    padding-bottom: 1.5rem;
+    opacity: 0.5;
+}
+
+.countdown-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    background: none;
+    box-shadow: none;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+}
+
+.countdown-circle {
+    position: relative;
+    width: 75px;
+    height: 75px;
+}
+
+.countdown-ring {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.countdown-ring-bg {
+    fill: none;
+    stroke: rgba(166, 124, 0, 0.1);
+    stroke-width: 5;
+}
+
+.countdown-ring-fill {
+    fill: none;
+    stroke: var(--primary-color);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-dasharray: 276.46;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.6s ease;
+}
+
+.countdown-ring-seconds {
+    transition: stroke-dashoffset 0.3s linear;
+}
+
+.countdown-value {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.countdown-value span {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+    line-height: 1;
+}
+
+.countdown-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+/* Save the Date Button */
+.save-date-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ==========================================================================
+   7. Love Story Timeline
+   ========================================================================== */
+.timeline {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.timeline::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    background: var(--primary-light);
+    top: 0;
+    bottom: 0;
+    left: 20px;
+    margin-left: -1px;
+}
+
+.timeline-item {
+    padding: 10px 0 30px 50px;
+    position: relative;
+}
+
+.timeline-dot {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    left: 12px;
+    background: var(--primary-color);
+    border: 3px solid #fff;
+    border-radius: 50%;
+    z-index: 1;
+    top: 15px;
+    box-shadow: 0 0 0 3px rgba(166, 124, 0, 0.2);
+}
+
+.timeline-content {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.timeline-content h3 {
+    margin-bottom: 0.2rem;
+    font-size: 1.2rem;
+}
+
+.timeline-date {
+    display: inline-block;
+    font-size: 0.8rem;
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+}
+
+.timeline-content p {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+
+
+/* ==========================================================================
+   8. Gallery (Enhanced)
+   ========================================================================== */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+/* Make some items span 2 columns for visual variety */
+.gallery-item:first-child {
+    grid-column: span 2;
+    aspect-ratio: 16 / 9;
+}
+
+.gallery-item {
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    aspect-ratio: 1;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: box-shadow 0.4s ease, transform 0.4s ease;
+}
+
+.gallery-item:hover {
+    box-shadow: 0 8px 25px rgba(166, 124, 0, 0.3);
+    transform: translateY(-3px);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.12);
+}
+
+/* Dark overlay — covers entire item */
+.gallery-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.6) 0%,
+        rgba(0, 0, 0, 0.1) 50%,
+        transparent 100%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Zoom icon — centered */
+.gallery-item::after {
+    content: '\f00e';
+    font-family: 'Font Awesome 5 Free';
+    font-weight: 900;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.5);
+    color: #fff;
+    font-size: 1.6rem;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 2;
+    pointer-events: none;
+    /* Subtle glow behind icon */
+    text-shadow: 0 0 20px rgba(166, 124, 0, 0.6);
+}
+
+.gallery-item:hover::before {
+    opacity: 1;
+    /* No transform needed — stays at top:0 left:0 full width/height */
+}
+
+.gallery-item:hover::after {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+
+
+/* Lightbox */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox.active {
+    display: flex;
+    animation: fadeIn 0.3s;
+}
+
+.lightbox-content {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 4px;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   9. Wedding Gift
+   ========================================================================== */
+.gift-card {
+    background: #fff;
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    box-shadow: var(--box-shadow);
+    border: 1px solid rgba(166, 124, 0, 0.1);
+    color: var(--text-color);
+}
+
+.gift-card h4 {
+    color: var(--secondary-color);
+}
+
+.gift-icon-large {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.gift-address {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+.bank-logo {
+    height: 30px;
+    object-fit: contain;
+    margin: 0 auto;
+    padding: 5px;
+    border-radius: 4px;
+}
+
+.account-number {
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin: 0.5rem 0;
+    color: var(--secondary-color);
+}
+
+/* ==========================================================================
+   10. RSVP Form
+   ========================================================================== */
+.rsvp-wrapper {
+    background: #fff;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.form-control:focus {
+    border-color: var(--primary-color);
+}
+
+textarea.form-control {
+    resize: vertical;
+}
+
+.messages-list {
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+/* Scrollbar for messages */
+.messages-list::-webkit-scrollbar {
+    width: 6px;
+}
+.messages-list::-webkit-scrollbar-track {
+    background: #f1f1f1; 
+}
+.messages-list::-webkit-scrollbar-thumb {
+    background: #ccc; 
+    border-radius: 10px;
+}
+
+.message-item {
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+}
+
+.message-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.message-name {
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+.badge {
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.badge-hadir { background: #d4edda; color: #155724; }
+.badge-tidak-hadir { background: #f8d7da; color: #721c24; }
+.badge-ragu { background: #fff3cd; color: #856404; }
+
+.message-text {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.message-date {
+    font-size: 0.75rem;
+    color: #aaa;
+    margin-top: 5px;
+}
+
+/* ==========================================================================
+   11. Closing & Footer
+   ========================================================================== */
+.closing-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.4);
+    z-index: 1;
+}
+
+#closing .container {
+    padding: 4rem 0;
+}
+
+.footer {
+    background: #1a1a1a;
+    color: #fff;
+    padding: 1.5rem;
+    font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   12. Music Toggle
+   ========================================================================== */
+.music-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 999;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    transition: 0.3s;
+    outline: none;
+}
+
+.music-toggle:hover {
+    transform: scale(1.1);
+}
+
+.music-toggle.playing i {
+    animation: spin 3s linear infinite;
+}
+
+@keyframes spin { 
+    100% { -webkit-transform: rotate(360deg); transform:rotate(360deg); } 
+}
+
+/* ==========================================================================
+   Corner Ornaments (Decorative Floral)
+   ========================================================================== */
+.decorated-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.corner-ornament {
+    position: absolute;
+    width: 80px;
+    height: auto;
+    pointer-events: none;
+    opacity: 0.55;
+    z-index: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Slightly boost ornament visibility on hover */
+.decorated-card:hover .corner-ornament {
+    opacity: 0.75;
+}
+
+.corner-tl {
+    top: -4px;
+    left: -4px;
+}
+
+.corner-tr {
+    top: -4px;
+    right: -4px;
+}
+
+.corner-bl {
+    bottom: -4px;
+    left: -4px;
+}
+
+.corner-br {
+    bottom: -4px;
+    right: -4px;
+}
+
+/* Ensure card content sits above the ornaments */
+.decorated-card > *:not(.corner-ornament) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Larger ornaments on bigger cards */
+.person-card.decorated-card .corner-ornament,
+.rsvp-wrapper.decorated-card .corner-ornament,
+.location-card.decorated-card .corner-ornament {
+    width: 100px;
+}
+
+/* Cover guest-info: slightly transparent ornaments on dark bg */
+.cover-guest-info.decorated-card .corner-ornament {
+    width: 70px;
+    opacity: 0.3;
+}
+
+/* Smaller ornaments for compact timeline cards */
+.timeline-content.decorated-card .corner-ornament {
+    width: 60px;
+    opacity: 0.4;
+}
+
+/* ==========================================================================
+   Animations (Scroll Reveal)
+   ========================================================================== */
+.reveal, .reveal-left, .reveal-right, .reveal-zoom {
+    opacity: 0;
+    transition: all 0.8s ease;
+}
+
+.reveal {
+    transform: translateY(50px);
+}
+
+.reveal-left {
+    transform: translateX(-50px);
+}
+
+.reveal-right {
+    transform: translateX(50px);
+}
+
+.reveal-zoom {
+    transform: scale(0.8);
+}
+
+.reveal.active, .reveal-left.active, .reveal-right.active, .reveal-zoom.active {
+    opacity: 1;
+    transform: translate(0) scale(1);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+#desktop-left-panel { display: none; }
+
+/* ==========================================================================
+   Desktop Split Layout
+   ========================================================================== */
+@media (min-width: 1024px) {
+    body {
+        background-color: var(--secondary-color);
+    }
+
+    #desktop-left-panel {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: calc(100% - 450px);
+        height: 100vh;
+        z-index: 0;
+        text-align: center;
+    }
+
+    .desktop-left-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url('../images/DSCF2908-1.JPG.jpeg');
+        background-size: cover;
+        background-position: top center;
+        z-index: -2;
+    }
+
+    .desktop-left-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to top, rgb(151, 150, 143), rgba(0,0,0,0.2) 60%);
+        z-index: -1;
+    }
+
+    .desktop-left-content {
+        color: #fff;
+        padding: 2rem;
+        z-index: 1;
+        text-shadow: 0 4px 15px rgba(0,0,0,0.7);
+    }
+
+    .desktop-sub {
+        font-family: var(--font-body);
+        text-transform: uppercase;
+        letter-spacing: 5px;
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+    }
+
+    .desktop-title {
+        font-family: var(--font-script);
+        font-size: 7rem;
+        color: var(--primary-light);
+        margin-bottom: 1rem;
+        line-height: 1.1;
+    }
+
+    .desktop-date {
+        font-family: var(--font-body);
+        font-size: 1.5rem;
+        font-weight: 300;
+        letter-spacing: 3px;
+    }
+
+    /* Wrap the main content to act as the mobile view */
+    #main-content {
+        margin-left: auto;
+        width: 450px;
+        background-color: var(--bg-color);
+        box-shadow: -10px 0 30px rgba(0,0,0,0.3);
+        position: relative;
+        z-index: 1;
+        min-height: 100vh;
+    }
+
+
+    
+    .music-toggle {
+        right: 20px; /* Keep on right of mobile view */
+    }
+    
+    .lightbox-content {
+        max-width: 80%;
+    }
+}
+
