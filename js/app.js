@@ -256,6 +256,10 @@ document.addEventListener('DOMContentLoaded', () => {
                         date: data.tanggal || ''
                     });
                 });
+                
+                // Simpan ke localStorage sebagai backup untuk load awal yang lebih cepat
+                localStorage.setItem('wedding_messages', JSON.stringify(messages));
+                
                 renderMessages();
                 console.log(`Loaded ${messages.length} messages dari Firestore`);
             });
@@ -317,12 +321,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
 
                 console.log('Data berhasil disimpan ke Firestore');
-
-                // Simpan juga ke localStorage sebagai backup
-                messages.push(newMsg);
-                localStorage.setItem('wedding_messages', JSON.stringify(messages));
-                
-                renderMessages();
                 
                 // Reset form
                 rsvpForm.reset();
