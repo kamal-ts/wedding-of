@@ -206,7 +206,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { name: "Citra", message: "Happy wedding! Doa terbaik untuk kalian berdua.", attendance: "Masih Ragu", date: "22 Mei 2026" }
     ];
 
-    // Load messages from localStorage or use defaults
+    // Load messages - will be updated by Firestore listener
     let messages = JSON.parse(localStorage.getItem('wedding_messages')) || defaultMessages;
 
     const getBadgeClass = (attendance) => {
@@ -237,21 +237,57 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
-    // Initial render
+    // Load messages dari Firestore real-time
+    const loadMessagesFromFirestore = async () => {
+        try {
+            const { collection, query, orderBy, onSnapshot } = await import('https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js');
+            
+            const db = window.firebaseApp.db;
+            const q = query(collection(db, 'ucapan'), orderBy('timestamp', 'desc'));
+            
+            onSnapshot(q, (snapshot) => {
+                messages = [];
+                snapshot.forEach((doc) => {
+                    const data = doc.data();
+                    messages.push({
+                        name: data.nama || '',
+                        message: data.pesan || '',
+                        attendance: data.kehadiran || '',
+                        date: data.tanggal || ''
+                    });
+                });
+                renderMessages();
+                console.log(`Loaded ${messages.length} messages dari Firestore`);
+            });
+        } catch (error) {
+            console.error('Error loading Firestore messages:', error);
+            // Fallback ke localStorage
+            renderMessages();
+        }
+    };
+
+    // Initial render dari localStorage, lalu load dari Firestore
     renderMessages();
+    loadMessagesFromFirestore();
 
     if (rsvpForm) {
-        rsvpForm.addEventListener('submit', (e) => {
+        rsvpForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             
             const nameInput = document.getElementById('name');
             const messageInput = document.getElementById('message');
             const attendanceInput = document.getElementById('attendance');
+            const submitBtn = rsvpForm.querySelector('button[type="submit"]');
 
             if (!nameInput.value.trim() || !messageInput.value.trim() || !attendanceInput.value) {
                 alert("Mohon lengkapi semua field.");
                 return;
             }
+
+            // Disable button & show loading state
+            submitBtn.disabled = true;
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim...';
 
             const today = new Date();
             const dateStr = today.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -260,17 +296,58 @@ document.addEventListener('DOMContentLoaded', () => {
                 name: nameInput.value.trim(),
                 message: messageInput.value.trim(),
                 attendance: attendanceInput.value,
-                date: dateStr
+                date: dateStr,
+                timestamp: new Date()
             };
 
-            messages.push(newMsg);
-            localStorage.setItem('wedding_messages', JSON.stringify(messages));
-            
-            renderMessages();
-            
-            // Reset form
-            rsvpForm.reset();
-            alert("Terima kasih atas ucapan dan doa Anda!");
+            try {
+                // Import Firestore functions
+                const { addDoc, collection } = await import('https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js');
+                
+                // Get Firestore DB dari window (initialized di index.html)
+                const db = window.firebaseApp.db;
+                
+                // Add to Firestore collection 'ucapan'
+                await addDoc(collection(db, 'ucapan'), {
+                    nama: newMsg.name,
+                    pesan: newMsg.message,
+                    kehadiran: newMsg.attendance,
+                    tanggal: newMsg.date,
+                    timestamp: newMsg.timestamp
+                });
+
+                console.log('Data berhasil disimpan ke Firestore');
+
+                // Simpan juga ke localStorage sebagai backup
+                messages.push(newMsg);
+                localStorage.setItem('wedding_messages', JSON.stringify(messages));
+                
+                renderMessages();
+                
+                // Reset form
+                rsvpForm.reset();
+                
+                // Success message
+                submitBtn.innerHTML = '<i class="fas fa-check"></i> Terima kasih!';
+                submitBtn.style.backgroundColor = '#28a745';
+                setTimeout(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.style.backgroundColor = '';
+                }, 3000);
+
+                // Scroll to messages
+                setTimeout(() => {
+                    document.getElementById('messages-list').scrollIntoView({ behavior: 'smooth' });
+                }, 500);
+            } catch (error) {
+                console.error('Error Firestore:', error);
+                alert('Gagal mengirim ucapan.\n\nError: ' + error.message);
+                
+                // Reset button
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+            }
         });
     }
 

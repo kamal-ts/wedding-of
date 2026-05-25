@@ -508,6 +508,40 @@
         <img class="lightbox-content" id="lightbox-img">
     </div>
 
+    <!-- Firebase Configuration -->
+    <script type="module">
+        // Import Firebase modules
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-auth.js";
+        import { getFirestore } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCq5rw7XvUOPW_f0OC2ZpRCEkyWibBe7Eg",
+            authDomain: "wedding-astri-abdu.firebaseapp.com",
+            projectId: "wedding-astri-abdu",
+            storageBucket: "wedding-astri-abdu.firebasestorage.app",
+            messagingSenderId: "466657027094",
+            appId: "1:466657027094:web:fd58754dd938022d988137",
+            measurementId: "G-FX24Z5HGWV"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        
+        // Initialize Auth & Firestore
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        
+        // Anonymous sign-in
+        signInAnonymously(auth)
+            .then(() => console.log("Firebase Auth: Anonymous user signed in"))
+            .catch((error) => console.error("Firebase Auth Error:", error));
+
+        // Export untuk diakses di app.js
+        window.firebaseApp = { auth, db };
+    </script>
+
     <!-- Scripts -->
     <script src="js/app.js"></script>
 </body>
