@@ -858,43 +858,9 @@ section:has(.hero-frame-bottom) {
     margin-bottom: 1rem;
 }
 
-.event-time {
-    margin-bottom: 1.5rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px dashed rgba(166, 124, 0, 0.3);
-}
-
-.event-date {
-    font-weight: 600;
-    color: var(--secondary-color);
-    font-size: 1.1rem;
-    margin-bottom: 0.2rem;
-}
-
-.event-hour {
-    color: var(--primary-color);
-    font-weight: 500;
-}
-
-.event-location {
-    text-align: center;
-}
-
-.loc-title {
-    font-weight: 600;
-    color: var(--secondary-color);
-    margin-bottom: 0.3rem;
-}
-
-.loc-title i {
-    color: var(--primary-color);
-    margin-right: 5px;
-}
-
-.loc-address {
-    font-size: 0.9rem;
-    color: var(--text-light);
-    line-height: 1.5;
+.event-time p {
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
 }
 
 .location-card {
@@ -1652,7 +1618,7 @@ textarea.form-control {
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(to bottom, rgba(240, 240, 240, 0), rgba(162, 45, 45, 0.95));
+    background: linear-gradient(to bottom, rgba(240, 240, 240, 0), rgba(205, 185, 103, 0.95));
 }
 
 #closing .container {
