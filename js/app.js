@@ -236,7 +236,15 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!messagesList) return;
         
         messagesList.innerHTML = '';
-        msgCount.innerText = messages.length;
+        
+        // Hide the count header if no messages
+        const msgCountHeader = msgCount.parentElement;
+        if (messages.length === 0) {
+            msgCountHeader.style.display = 'none';
+        } else {
+            msgCountHeader.style.display = '';
+            msgCount.innerText = messages.length;
+        }
 
         // Render from newest to oldest
         [...messages].reverse().forEach(msg => {
