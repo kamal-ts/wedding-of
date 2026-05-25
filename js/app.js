@@ -1,5 +1,22 @@
 document.addEventListener('DOMContentLoaded', () => {
     
+    // Set Guest Name from URL Parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    const guestName = urlParams.get('to');
+    if (guestName) {
+        const decodedName = decodeURIComponent(guestName.replace(/\+/g, ' '));
+        const guestNameDisplay = document.getElementById('guest-name-display');
+        if (guestNameDisplay) {
+            guestNameDisplay.innerText = decodedName;
+        }
+        
+        // Auto-fill the name input in RSVP form
+        const nameInput = document.getElementById('name');
+        if (nameInput) {
+            nameInput.value = decodedName;
+        }
+    }
+
     /* ==========================================================================
        1. Cover System
        ========================================================================== */
