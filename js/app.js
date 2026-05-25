@@ -103,10 +103,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     /* ==========================================================================
-       3. Countdown Timer (Target: 4 Juni 2026 08:00 WITA)
+       3. Countdown Timer (Target: 6 Juni 2026 08:00 WITA)
        ========================================================================== */
     // UTC+8 for WITA
-    const targetDate = new Date("June 4, 2026 08:00:00 GMT+0800").getTime();
+    const targetDate = new Date("June 6, 2026 08:00:00 GMT+0800").getTime();
     
     const daysEl = document.getElementById('days');
     const hoursEl = document.getElementById('hours');
@@ -201,7 +201,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Default dummy messages
     const defaultMessages = [
-        { name: "Andi", message: "Selamat menempuh hidup baru Mala & Danar! Semoga samawa.", attendance: "Hadir", date: "22 Mei 2026" },
+        { name: "Andi", message: "Selamat menempuh hidup baru Astri & Abdul! Semoga samawa.", attendance: "Hadir", date: "22 Mei 2026" },
         { name: "Budi", message: "Maaf belum bisa hadir, semoga lancar acaranya.", attendance: "Tidak Hadir", date: "22 Mei 2026" },
         { name: "Citra", message: "Happy wedding! Doa terbaik untuk kalian berdua.", attendance: "Masih Ragu", date: "22 Mei 2026" }
     ];
